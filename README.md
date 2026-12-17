@@ -1,26 +1,23 @@
-
 # DDLC+ Dev Menu
 
-<img width="979" height="742" alt="image" src="https://github.com/user-attachments/assets/4be593b8-e4e1-4696-aa4c-2d9d5927c8cd" />
+<img width="979" height="742" alt="image" src="https://github.com/user-attachments/assets/9071853a-6339-4482-ac18-d68133d6c6de" />
 
 
 An in-game developer menu and scene sandbox for Doki Doki Literature Club Plus (Windows, Steam). It adds a draggable, resizable overlay with global search, two themes (Obsidian Graphite and Warm Paper), and tools for jumping between acts, staging sprites and backgrounds, editing unlocks, and inspecting Ren'Py runtime state.
 
 ## Installation
 
-Download the release files into the same folder:
+1. Download the release `.zip` from Releases and extract it to a folder (do not run `install.bat` directly from inside the zip). The archive contains:
+   - `install.bat`
+   - `DDLCPlusLoader.exe`
+   - `DDLCPlusBootstrap.dll`
+   - `DDLCPlusDevMenu.dll`
+2. Close Doki Doki Literature Club Plus if it is running.
+3. Double-click `install.bat` in the extracted folder. It finds your Steam DDLC+ install (or asks you to drag in the folder if it is in a custom location) and copies each file to the right spot.
+4. Run `DDLCPlusLoader.exe` from your DDLC+ folder. It launches DDLC+ through Steam (App ID `1388880`) and attaches automatically.
+5. Press `F8` in-game to open or hide the menu.
 
-- `install.bat`
-- `DDLCPlusLoader.exe`
-- `DDLCPlusBootstrap.dll`
-- `DDLCPlusDevMenu.dll`
-
-1. Close Doki Doki Literature Club Plus if it is running.
-2. Double-click `install.bat`. It locates your Steam DDLC+ install (or asks you to drag in the folder if it is in a custom location) and copies each file to the right spot.
-3. Run `DDLCPlusLoader.exe` from your DDLC+ folder. It launches DDLC+ through Steam (App ID `1388880`) and attaches automatically.
-4. Press `F8` in-game to open or hide the menu.
-
-If you prefer to copy the files manually instead of running `install.bat`:
+If you prefer to copy the files manually after extracting the zip:
 
 - Put `DDLCPlusLoader.exe` and `DDLCPlusBootstrap.dll` in your DDLC+ root folder next to `Doki Doki Literature Club Plus.exe`.
 - Put `DDLCPlusDevMenu.dll` in `Doki Doki Literature Club Plus_Data\Managed\`.
@@ -58,12 +55,4 @@ To uninstall, close the game and delete those three files (and `DDLCPlusBootstra
 - If Steam achievements report unavailable, wait until you reach the main screen and click Refresh. Always launch via `DDLCPlusLoader.exe` or Steam so Steamworks initializes.
 - Window position and theme preferences are saved to `%USERPROFILE%\AppData\LocalLow\Team Salvato\Doki Doki Literature Club Plus\DDLCPlusDevMenu\ui_prefs.txt`.
 
-## Building from source
 
-Requires the .NET SDK and a local Windows copy of Doki Doki Literature Club Plus:
-
-```powershell
-dotnet build DDLCPlusDevMenu.csproj -c Release
-```
-
-If your game is installed outside the default Steam path, pass `-p:DDLC_GAME_DIR="D:\Path\To\Doki Doki Literature Club Plus"`. The built DLL is written to `bin\Release\netstandard2.0\DDLCPlusDevMenu.dll`.
