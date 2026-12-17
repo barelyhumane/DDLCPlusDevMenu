@@ -55,4 +55,12 @@ To uninstall, close the game and delete those three files (and `DDLCPlusBootstra
 - If Steam achievements report unavailable, wait until you reach the main screen and click Refresh. Always launch via `DDLCPlusLoader.exe` or Steam so Steamworks initializes.
 - Window position and theme preferences are saved to `%USERPROFILE%\AppData\LocalLow\Team Salvato\Doki Doki Literature Club Plus\DDLCPlusDevMenu\ui_prefs.txt`.
 
+## Building from source
 
+Requires the .NET SDK and a local Windows copy of Doki Doki Literature Club Plus:
+
+```powershell
+dotnet build DDLCPlusDevMenu.csproj -c Release
+```
+
+If your game is installed outside the default Steam path, pass `-p:DDLC_GAME_DIR="D:\Path\To\Doki Doki Literature Club Plus"`. The built DLL is written to `bin\Release\netstandard2.0\DDLCPlusDevMenu.dll`.
